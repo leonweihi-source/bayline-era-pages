@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隱私權政策 — 《海灣紀元》Bayline Era</title>
+  <title>隱私權政策 / Privacy Policy — 《海灣紀元》Bayline Era</title>
   <style>
     :root {
       --bg: #0b1622;
@@ -13,28 +13,28 @@
       --muted: #9eb4c9;
       --accent: #38bdf8;
       --gold: #f5c451;
-      --danger: #f87171;
       --ok: #34d399;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(180deg, #09131e 0%, #0f1f30 100%);
       color: var(--text);
       line-height: 1.75;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 64px; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 18px;
       margin-bottom: 24px;
     }
-    .brand { font-size: 14px; letter-spacing: 1px; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .brand { font-size: 13px; letter-spacing: 1px; color: var(--gold); font-weight: 700; text-transform: uppercase; }
     h1 { margin: 6px 0 8px; font-size: 28px; line-height: 1.3; }
     .meta { font-size: 13px; color: var(--muted); }
-    nav { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
-    nav a {
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+    nav, .lang-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a, .lang-btn {
       color: var(--accent);
       text-decoration: none;
       font-size: 14px;
@@ -42,8 +42,13 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: rgba(56, 189, 248, 0.08);
+      cursor: pointer;
+      font-family: inherit;
     }
-    nav a:hover { background: rgba(56, 189, 248, 0.18); }
+    nav a:hover, .lang-btn:hover, .lang-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -52,139 +57,174 @@
       margin-bottom: 18px;
     }
     h2 { margin: 0 0 10px; font-size: 19px; color: var(--gold); }
-    h3 { margin: 16px 0 6px; font-size: 16px; color: var(--accent); }
     p, li { color: var(--text); font-size: 15px; }
-    ul, ol { padding-left: 22px; }
+    .en { color: #cbd5e1; font-size: 14.5px; }
+    ul { padding-left: 22px; }
     table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
     th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
     th { background: rgba(56, 189, 248, 0.1); color: var(--gold); }
     .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
       background: rgba(52, 211, 153, 0.15); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-right: 6px; margin-bottom: 4px;
     }
-    .warn {
-      border-left: 4px solid var(--danger);
-      background: rgba(248, 113, 113, 0.08);
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin: 12px 0;
-    }
-    .codebox {
-      background: #08101a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
-      color: #dbeafe;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 0;
-      background: var(--accent);
-      color: #06131f;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn:hover { opacity: 0.92; }
     footer { margin-top: 32px; font-size: 13px; color: var(--muted); text-align: center; }
-</style>
+    body.lang-zh .en { display: none; }
+    body.lang-en .zh { display: none; }
+  </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="brand">《海灣紀元》Bayline Era · Privacy Policy</div>
-      <h1>隱私權政策</h1>
-      <div class="meta">生效日期：2026-12-06 ｜ 最後更新：2026-12-06 ｜ 適用版本：v1.0（台港澳 Soft Launch）</div>
-      <nav>
-        <a href="./index.html">返回支援首頁</a>
-        <a href="./delete-account.html">帳號與資料刪除申請</a>
-      </nav>
+      <h1>隱私權政策 / Privacy Policy</h1>
+      <div class="meta">
+        Package ID: <code>com.baylinestudio.baylineera</code> ｜ Effective Date (生效日期): 2026-12-06 ｜ Last Updated (最後更新): 2026-12-08
+      </div>
+      <div class="topbar">
+        <nav>
+          <a href="./">返回首頁 / Home</a>
+          <a href="./account-deletion/">帳號刪除 / Account Deletion</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language filter">
+          <button type="button" class="lang-btn active" onclick="setLang('all', this)">雙語 All</button>
+          <button type="button" class="lang-btn" onclick="setLang('zh', this)">繁體中文</button>
+          <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
+        </div>
+      </div>
     </header>
 
     <section class="card">
-      <h2>1. 總則與承諾</h2>
-      <p>歡迎遊玩由 <strong>Leon Wei（Bayline Studio）</strong>（以下簡稱「我們」）開發與營運的商業模擬手機遊戲《海灣紀元》（Bayline Era，以下簡稱「本遊戲」）。我們重視您的個人資料保護，並遵循中華民國《個人資料保護法》及香港、澳門適用之個人資料保護規範，以最小化原則蒐集與處理必要資料。</p>
-      <p><span class="badge">零廣告追蹤</span> <span class="badge">零付費抽卡</span> <span class="badge">全程 TLS/WSS 加密</span></p>
+      <h2>1. 總則與承諾 / Overview &amp; Commitment</h2>
+      <p class="zh">歡迎遊玩由 <strong>Leon Wei（Bayline Studio）</strong>（以下簡稱「我們」）開發與營運的商業模擬手機遊戲《海灣紀元》（Bayline Era，套件 ID：<code>com.baylinestudio.baylineera</code>）。我們秉持資料最小化原則，僅蒐集維持遊戲運作與帳號安全所必要之資料，並遵守相關個人資料保護法規與 Google Play / Apple App Store 政策。</p>
+      <p class="en">Welcome to <strong>Bayline Era</strong> (Package ID: <code>com.baylinestudio.baylineera</code>), developed and operated by <strong>Leon Wei (Bayline Studio)</strong> ("we", "our", or "us"). We follow data minimization principles and collect only the information strictly necessary to provide gameplay, account recovery, and server security, in compliance with applicable privacy laws and Google Play / Apple App Store policies.</p>
+      <div>
+        <span class="badge">零第三方廣告 SDK / No Third-Party Ad SDKs</span>
+        <span class="badge">不蒐集敏感個資 / No Sensitive PII</span>
+        <span class="badge">全程 TLS/WSS 加密 / TLS &amp; WSS Encrypted</span>
+      </div>
     </section>
 
     <section class="card">
-      <h2>2. 我們蒐集哪些資料與使用目的</h2>
-      <p>本遊戲<strong>不會</strong>要求讀取您的通訊錄、相簿、麥克風、相機或精準 GPS 定位，亦<strong>不接入</strong>第三方行為廣告追蹤 SDK（不蒐集 IDFA／AAID 廣告識別碼）。僅於提供核心遊戲服務與防弊安全必要範圍內處理以下資料：</p>
+      <h2>2. 我們蒐集的資料與使用目的 / Data Collected &amp; Purpose</h2>
+      <p class="zh">本遊戲<strong>不會</strong>蒐集您的通訊錄、相簿、麥克風、相機、簡訊、精準 GPS 定位、身分證件或金融卡號等敏感個人資料，亦<strong>不接入任何第三方廣告 SDK</strong>（不蒐集 IDFA／AAID 廣告識別碼）。僅於核心遊戲服務範圍內處理下列必要資料：</p>
+      <p class="en">Bayline Era does <strong>NOT</strong> collect sensitive personal data (such as contacts, photos, microphone, camera, SMS, precise GPS location, government IDs, or payment card numbers) and does <strong>NOT</strong> integrate any third-party advertising or behavioral tracking SDKs (no IDFA / AAID collection). We process only the following essential data:</p>
       <table>
         <thead>
-          <tr><th>資料類別</th><th>具體項目</th><th>使用目的</th><th>是否與第三方共享</th></tr>
+          <tr>
+            <th>資料類別 / Category</th>
+            <th>具體項目 / Specific Data</th>
+            <th>使用目的 / Purpose</th>
+            <th>第三方共享 / Third-Party Sharing</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
-            <td>帳號與識別碼</td>
-            <td>匿名遊客裝置識別碼（或平台登入識別雜湊）、玩家自訂顯示名稱（2–12 字）</td>
-            <td>帳號登入驗證、跨裝置還原遊戲進度、排行榜顯示與防冒用審查</td>
-            <td>否（不出售、不共享予廣告商）</td>
+            <td>遊戲帳號與引繼識別<br /><span class="en">Account ID &amp; Transfer Code</span></td>
+            <td>
+              <span class="zh">遊戲帳號 ID（Account ID）、匿名裝置登入識別、跨裝置引繼碼（Transfer Code）、玩家自訂顯示名稱（2–12 字）</span>
+              <span class="en">Game Account ID, anonymous device login identifier, cross-device Transfer Code, and player display name (2–12 characters).</span>
+            </td>
+            <td>
+              <span class="zh">帳號建立與驗證、跨裝置繼承／還原遊戲進度、排行榜顯示及防冒用審查。</span>
+              <span class="en">Account authentication, cross-device progress transfer/recovery, leaderboard display, and anti-impersonation review.</span>
+            </td>
+            <td>否 / No<br /><span class="en">(Never sold or shared with advertisers)</span></td>
           </tr>
           <tr>
-            <td>遊戲進度與虛擬資產</td>
-            <td>城建座標、建築等級、倉庫道具、產線／門市／訂單紀錄、遊戲內虛擬貨幣帳本（灣幣 B$／海灣鑽）</td>
-            <td>權威伺服器存檔、離線收益結算、防刷幣與帳務一致性稽核</td>
-            <td>否</td>
+            <td>遊戲進度與虛擬資產<br /><span class="en">Game Progress</span></td>
+            <td>
+              <span class="zh">城建座標、建築等級、倉庫道具、產線／門市／訂單紀錄、遊戲內虛擬貨幣帳本（灣幣 B$／海灣鑽 GEM）</span>
+              <span class="en">City grid coordinates, building levels, inventory, production/retail/order history, and in-game currency ledger (B$ / GEM).</span>
+            </td>
+            <td>
+              <span class="zh">權威伺服器雲端存檔、離線收益結算、防刷幣與帳務一致性稽核。</span>
+              <span class="en">Authoritative server save state, offline earnings calculation, and anti-cheat/ledger integrity verification.</span>
+            </td>
+            <td>否 / No</td>
           </tr>
           <tr>
-            <td>安全與診斷日誌</td>
-            <td>連線 IP（僅於安全限流與工作階段紀錄）、App 版本、錯誤崩潰紀錄</td>
-            <td>防止異常請求、防作弊、伺服器穩定度與故障排除</td>
-            <td>否（僅於基礎設施託管商必要運算範圍內加密處理）</td>
+            <td>必要連線與安全日誌<br /><span class="en">Essential Connection Logs</span></td>
+            <td>
+              <span class="zh">連線 IP（僅於安全限流與工作階段紀錄）、App 版本、基本裝置系統資訊與錯誤崩潰紀錄</span>
+              <span class="en">Connection IP (rate-limiting and session security only), App version, basic OS version, and crash/error diagnostics.</span>
+            </td>
+            <td>
+              <span class="zh">防止異常請求、防作弊、伺服器穩定度維護與故障排除。</span>
+              <span class="en">Abuse prevention, rate limiting, server stability, and troubleshooting.</span>
+            </td>
+            <td>否 / No<br /><span class="en">(Processed only within encrypted infrastructure hosting)</span></td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section class="card">
-      <h2>3. 資料傳輸安全與儲存保護</h2>
-      <ul>
-        <li>本遊戲正式版本全面採用 <strong>HTTPS（TLS 1.2/1.3）</strong> 與 <strong>WSS</strong> 加密傳輸，並停用明文 HTTP 連線（Android <code>usesCleartextTraffic=false</code>）。</li>
-        <li>即時連線採用一次性短期票券驗證（30 秒自動失效、單次消費即銷毀），不在網址日誌留存長期憑證。</li>
-        <li>若未來提供電子郵件綁定或客服追溯，所有識別欄位僅以不可逆雜湊值（SHA-256）保存。</li>
+      <h2>3. 資料傳輸安全與儲存保護 / Data Security &amp; Encryption</h2>
+      <ul class="zh">
+        <li>正式版本全面採用 <strong>HTTPS（TLS 1.2/1.3）</strong> 與 <strong>WSS</strong> 加密傳輸，並停用明文 HTTP 連線（Android <code>usesCleartextTraffic=false</code>）。</li>
+        <li>即時 WebSocket 連線採用一次性短期票券驗證（30 秒自動失效、單次消費即銷毀），不在網址日誌留存長期憑證。</li>
+        <li>若涉及電子郵件雜湊識別欄位，僅以不可逆雜湊值（SHA-256）儲存。</li>
+      </ul>
+      <ul class="en">
+        <li>All production traffic is encrypted in transit via <strong>HTTPS (TLS 1.2/1.3)</strong> and <strong>WSS</strong>; cleartext HTTP traffic is disabled (<code>usesCleartextTraffic=false</code>).</li>
+        <li>Real-time WebSocket connections use single-use, short-lived tickets (30-second expiry) to prevent credential leakage in logs.</li>
+        <li>Any email identifier fields, if stored, are protected using irreversible cryptographic hashing (SHA-256).</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>4. 虛擬貨幣與合規聲明</h2>
-      <ul>
-        <li>本遊戲內之「灣幣（B$）」與「海灣鑽（GEM）」僅供遊戲內虛擬體驗使用，<strong>不可兌換任何法定貨幣</strong>，且海灣鑽不可兌換灣幣。</li>
-        <li>本遊戲不包含任何付費隨機抽卡、戰利品箱或模擬賭博機制。</li>
+      <h2>4. 虛擬貨幣與合規聲明 / Virtual Currency &amp; Compliance</h2>
+      <ul class="zh">
+        <li>遊戲內之「灣幣（B$）」與「海灣鑽（GEM）」僅供遊戲內模擬經營體驗使用，<strong>不可兌換任何法定貨幣</strong>，且海灣鑽不可兌換灣幣。</li>
+        <li>本遊戲為 4+ 普遍級，<strong>不含任何付費隨機抽卡、戰利品箱或模擬賭博機制</strong>，亦不提供玩家自由對話或媒體上傳（無 UGC）。</li>
+      </ul>
+      <ul class="en">
+        <li>In-game currencies ("Bay Dollar B$" and "GEM") have no real-world monetary value, <strong>cannot be exchanged for fiat currency</strong>, and GEM cannot be converted into B$.</li>
+        <li>Rated 4+ / Everyone, Bayline Era contains <strong>no paid gacha, loot boxes, or simulated gambling</strong>, and no open user-generated chat or media uploads (No UGC).</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>5. 資料留存期間與您的權利（含帳號刪除）</h2>
-      <p>您隨時可就您的個人資料行使查詢、更正（如變更顯示名稱）及刪除權：</p>
-      <ul>
-        <li><strong>App 內即時刪除：</strong>您可隨時在遊戲內「設定 → 刪除帳號」依 3 步驟（約 60 秒內）立即完成帳號軟刪除與個人識別資料匿名化。</li>
-        <li><strong>外部網頁刪除申請：</strong>若您已移除本遊戲，仍可透過 <a href="./delete-account.html" style="color:#38bdf8;">帳號與資料刪除申請頁</a> 提出申請，我們將於 7 個工作天內完成處理。</li>
-        <li><strong>去識別化帳本留存：</strong>帳號刪除後，您的登入識別與顯示名稱將立即匿名化（覆寫為不可識別之亂數代碼並撤銷全部工作階段、移出排行榜）；不包含任何個人識別資訊之虛擬交易帳本分錄，將依財務與系統稽核完整性要求以完全去識別化形式留存。</li>
+      <h2>5. 資料留存與帳號刪除權 / Data Retention &amp; Deletion Rights</h2>
+      <p class="zh">您可隨時透過以下兩種方式要求刪除您的帳號與個人識別資料（詳見 <a href="./account-deletion/" style="color:#38bdf8;">帳號刪除說明頁</a>）：</p>
+      <p class="en">You may request permanent deletion of your account and personal identifiers at any time via two channels (see our <a href="./account-deletion/" style="color:#38bdf8;">Account Deletion Page</a>):</p>
+      <ul class="zh">
+        <li><strong>App 內即時刪除：</strong>於遊戲內「設定 → 刪除帳號」完成 3 步驗證（&lt; 60 秒），立即匿名化帳號主檔、撤銷全部工作階段並自排行榜移除。</li>
+        <li><strong>App 外申請刪除：</strong>已解除安裝 App 時，可寄信至 <a href="mailto:leonwei.hi@gmail.com" style="color:#38bdf8;">leonwei.hi@gmail.com</a> 申請刪除，我們將於 7 個工作天內（最長不超過 30 天）完成處理。</li>
+        <li><strong>去識別化留存：</strong>不包含任何個人識別資訊之複式帳本分錄，將依系統帳務一致性與稽核要求以完全去識別化形式留存。</li>
+      </ul>
+      <ul class="en">
+        <li><strong>In-App Instant Deletion:</strong> Go to <em>Settings → Delete Account</em> inside the game and complete the 3-step confirmation (&lt; 60 seconds) to immediately anonymize your account, revoke all sessions, and remove leaderboard entries.</li>
+        <li><strong>Out-of-App Email Request:</strong> If you have uninstalled the app, email <a href="mailto:leonwei.hi@gmail.com" style="color:#38bdf8;">leonwei.hi@gmail.com</a>. Requests are processed within 7 business days (and no later than 30 days).</li>
+        <li><strong>De-identified Retention:</strong> Strictly de-identified double-entry ledger records containing no personal identifiers may be retained for system accounting integrity and audit compliance.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>6. 兒少隱私保護</h2>
-      <p>本遊戲不針對未滿 13 歲兒童蒐集可識別個人資訊。若監護人發現未成年人未經同意提供任何聯絡資訊，請立即透過下方信箱聯繫我們移除。</p>
+      <h2>6. 兒少隱私保護 / Children's Privacy</h2>
+      <p class="zh">本遊戲不刻意蒐集未滿 13 歲兒童之可識別個人資訊。若監護人發現未成年人未經同意提供任何聯絡資訊，請聯繫我們立即移除。</p>
+      <p class="en">We do not knowingly collect personally identifiable information from children under 13. If a parent or guardian believes a child has provided personal contact information without consent, please contact us for immediate removal.</p>
     </section>
 
     <section class="card">
-      <h2>7. 聯絡我們與政策修訂</h2>
-      <p>如對本隱私權政策有任何疑問，或欲行使個人資料權利，請聯絡：</p>
-      <p><strong>開發者／發行商：</strong>Leon Wei（Bayline Studio）<br />
-      <strong>隱私與客服信箱：</strong><a href="mailto:leonwei.hi@gmail.com" style="color:#38bdf8;">leonwei.hi@gmail.com</a></p>
-      <p>本政策如有重大修訂，將於本頁面更新生效日期並於遊戲內公告通知。</p>
+      <h2>7. 聯絡我們與政策修訂 / Contact Us &amp; Policy Updates</h2>
+      <p><strong>Developer / Publisher (開發者／發行商)：</strong>Leon Wei (Bayline Studio)</p>
+      <p><strong>Privacy &amp; Support Email (隱私與客服信箱)：</strong><a href="mailto:leonwei.hi@gmail.com" style="color:#38bdf8;">leonwei.hi@gmail.com</a></p>
+      <p class="zh">本政策如有重大修訂，將更新本頁面「最後更新日期」並於遊戲內公告。</p>
+      <p class="en">Material updates to this policy will be reflected by the "Last Updated" date above and announced in-game.</p>
     </section>
 
-    <footer>© 2026 Bayline Studio · 《海灣紀元》Bayline Era</footer>
+    <footer>© 2026 Leon Wei (Bayline Studio) · 《海灣紀元》Bayline Era (<code>com.baylinestudio.baylineera</code>)</footer>
   </div>
+  <script>
+    function setLang(mode, btn) {
+      document.body.classList.remove('lang-zh', 'lang-en');
+      if (mode === 'zh') document.body.classList.add('lang-zh');
+      if (mode === 'en') document.body.classList.add('lang-en');
+      document.querySelectorAll('.lang-btn').forEach(function (el) { el.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
